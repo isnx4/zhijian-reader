@@ -149,7 +149,7 @@ Section "纸间" SecMain
   Call WaitForWebViewFiles
   Call CheckTargetWritable
   SetOutPath "$INSTDIR"
-  File /r "${SOURCE}\*.*"
+  File /r /x data "${SOURCE}\*.*"
   WriteUninstaller "$INSTDIR\uninstall.exe"
 
   WriteRegStr HKCU "Software\Zhijian" "InstallDir" "$INSTDIR"

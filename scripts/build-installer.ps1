@@ -8,6 +8,15 @@ Set-Location $root
 $app = Join-Path $root 'release\Zhijian'
 if (-not (Test-Path (Join-Path $app 'Zhijian.exe'))) { throw 'Missing release\Zhijian. Run npm run build and npm run package first.' }
 
+# A fallback data folder can appear next to the exe when the app is run from a
+# restricted environment. It contains books/state and must never be bundled
+# into the installer or copied to a user's install directory.
+$portableData = Join-Path $app 'data'
+if (Test-Path $portableData) {
+  Remove-Item $portableData -Recurse -Force
+  Write-Output 'Removed release\Zhijian\data before compiling the installer.'
+}
+
 $nsisDir = Join-Path $root '.cache\nsis\nsis-3.10'
 $makensis = Join-Path $nsisDir 'makensis.exe'
 if (-not (Test-Path $makensis)) {
