@@ -1,0 +1,18 @@
+Launching 纸间 with an isolated profile…
+
+• Create an excerpt with a note on the second page of a chapter
+  ✓ navigated to page 2 / 2 of the chapter (本章 2 / 2 页)
+  ✓ excerpt + note saved on page 2 while the page stays put
+
+• Clicking the highlighted excerpt text keeps the same page
+  ✓ clicking the highlight stays on page 2 / 2 (not the chapter start)
+  ✓ clicking the highlight opens the excerpts panel with that excerpt active
+
+• Opening the excerpt from “摘录与笔记” returns to the same page
+  ✓ notes-view excerpt opens page 2 / 2 instead of page 1
+  ✓ the target excerpt is active after the jump
+
+• No renderer errors
+  ✓ no console or page errors during the excerpt run
+
+All excerpt checks passed: 7.

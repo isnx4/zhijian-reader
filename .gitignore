@@ -1,0 +1,11 @@
+node_modules/
+dist/
+release/
+.npm-cache/
+.cache/
+.tmp/
+*.log
+*.tsbuildinfo
+.DS_Store
+test-results/
+.playwright/

@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>纸间使用手册</title>
+<style>
+@font-face { font-family: 'ZjSerif'; src: url('file:///C:/Windows/Fonts/NotoSerifSC-VF.ttf'); font-weight: 100 900; }
+@font-face { font-family: 'ZjSans'; src: url('file:///C:/Windows/Fonts/NotoSansSC-VF.ttf'); font-weight: 100 900; }
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; padding: 0; background: #d9d1c3; }
+body { font-family: 'ZjSans', 'Noto Sans SC', 'Microsoft YaHei', sans-serif; color: #2b2b25; font-size: 9.5pt; line-height: 1.85; }
+.page { position: relative; width: 210mm; height: 297mm; overflow: hidden; padding: 17mm 18mm 13mm; page-break-after: always; background: #f8f4ec; color: #2b2b25; }
+.page:last-child { page-break-after: auto; }
+.page.dark { background: #1d2c24; color: #f4eddf; }
+.serif { font-family: 'ZjSerif', 'Noto Serif SC', 'SimSun', serif; }
+.orange { color: #bd5a38; }
+.muted { color: #8e8678; }
+.small { font-size: 8pt; line-height: 1.75; }
+.tiny { font-size: 6.8pt; letter-spacing: .08em; }
+.kicker { font-size: 7.2pt; font-weight: 600; letter-spacing: .22em; color: #bd5a38; text-transform: uppercase; }
+p { margin: 0 0 3.2mm; }
+.page-head { position: absolute; top: 8mm; left: 18mm; right: 18mm; display: flex; align-items: center; justify-content: space-between; color: #8e8678; font-size: 6.8pt; letter-spacing: .14em; }
+.page-head .ph-brand { display: inline-flex; align-items: center; gap: 2mm; color: #4f5148; }
+.ph-dot { width: 2.2mm; height: 2.2mm; border-radius: 50%; background: #bd5a38; }
+.page-head .ph-rule { position: absolute; left: 0; right: 0; bottom: -2.2mm; height: .25mm; background: rgba(43, 43, 37, .12); }
+.page-foot { position: absolute; bottom: 7mm; left: 18mm; right: 18mm; display: flex; align-items: center; justify-content: space-between; color: #999182; font-size: 6.8pt; letter-spacing: .12em; }
+.page-foot .page-num { font-family: 'ZjSerif', serif; font-size: 9pt; color: #6d675b; letter-spacing: .05em; }
+.chapter-kicker { display: flex; align-items: baseline; gap: 3mm; margin-top: 14mm; }
+.chapter-no { font-family: 'ZjSerif', serif; font-style: italic; font-size: 16pt; color: #bd5a38; letter-spacing: .02em; }
+h1 { font-family: 'ZjSerif', 'Noto Serif SC', serif; font-size: 24pt; font-weight: 600; letter-spacing: .035em; line-height: 1.35; margin: 2mm 0 4mm; }
+.lead { font-family: 'ZjSerif', 'Noto Serif SC', serif; font-size: 11.5pt; line-height: 1.95; letter-spacing: .02em; color: #4e4b42; margin: 0 0 7mm; padding-left: 4.5mm; border-left: .7mm solid #bd5a38; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; }
+.card { background: #fffdf8; border: .25mm solid rgba(43, 43, 37, .1); border-radius: 3mm; padding: 5mm 5.5mm; box-shadow: 0 2mm 6mm -4mm rgba(43, 34, 22, .25); }
+.card.dark { background: #1f3028; color: #f3ecde; border-color: transparent; }
+.card.warm { background: #f3eadb; border-color: rgba(43, 43, 37, .07); }
+.card h3 { font-family: 'ZjSerif', 'Noto Serif SC', serif; font-weight: 600; font-size: 11.5pt; margin: 0 0 2mm; letter-spacing: .025em; }
+.card h3 .num { color: #bd5a38; font-family: 'ZjSerif', serif; font-style: italic; margin-right: 1.5mm; }
+.card p { font-size: 8.8pt; line-height: 1.9; color: #555146; margin: 0 0 2.2mm; }
+.card p:last-child { margin-bottom: 0; }
+.card.dark p { color: rgba(244, 237, 223, .72); }
+.card ul { margin: 0; padding: 0 0 0 4mm; }
+.card li { margin-bottom: 1.6mm; font-size: 8.8pt; line-height: 1.85; color: #555146; }
+.card.dark li { color: rgba(244, 237, 223, .74); }
+.tag { display: inline-block; padding: .8mm 2mm; border: .25mm solid rgba(43, 43, 37, .14); border-radius: 1mm; font-size: 6.5pt; letter-spacing: .12em; color: #7d7668; margin-right: 1.2mm; }
+.tag.orange-tag { border-color: rgba(189, 90, 56, .28); color: #b15332; background: rgba(189, 90, 56, .06); }
+.note-line { margin-top: 7mm; padding: 4mm 5mm; border-radius: 2.5mm; background: rgba(189, 90, 56, .065); border-left: .6mm solid rgba(189, 90, 56, .55); font-size: 8.4pt; line-height: 1.85; color: #615a4d; }
+.note-line strong { color: #a44d2f; font-weight: 600; }
+kbd { display: inline-block; padding: .5mm 1.8mm; border: .25mm solid rgba(43, 43, 37, .18); border-bottom-width: .5mm; border-radius: 1mm; background: #fffdf8; font-family: 'ZjSans', sans-serif; font-size: 7pt; color: #4c493f; line-height: 1.45; }
+.dark kbd { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .18); color: #f2ebdd; }
+
+/* Cover */
+.cover { padding: 0; background: #1d2c24; color: #f5efe2; }
+.cover::before { content: ''; position: absolute; inset: 0; background: radial-gradient(90% 65% at 86% 4%, rgba(205, 130, 82, .28), transparent 58%), radial-gradient(80% 70% at 0% 100%, rgba(78, 114, 91, .35), transparent 65%); }
+.cover::after { content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(255, 255, 255, .2) .2mm, transparent .26mm); background-size: 1.2mm 1.2mm; opacity: .28; }
+.cover-inner { position: relative; z-index: 2; height: 100%; padding: 22mm 22mm 19mm; display: flex; flex-direction: column; }
+.cover-brand { display: flex; align-items: center; gap: 4mm; }
+.cover-brand img { width: 15mm; height: 15mm; border-radius: 3.5mm; box-shadow: 0 4mm 8mm -4mm rgba(0, 0, 0, .6); }
+.cover-brand .cb-name { font-family: 'ZjSerif', serif; font-size: 17pt; font-weight: 600; letter-spacing: .22em; color: #f6f0e4; }
+.cover-brand .cb-sub { margin-top: .8mm; font-size: 5.8pt; letter-spacing: .34em; color: rgba(245, 239, 226, .42); }
+.cover-rule { width: 100%; height: .25mm; margin-top: 10mm; background: rgba(245, 239, 226, .15); }
+.cover-main { flex: 1; display: flex; align-items: center; gap: 10mm; padding-top: 4mm; }
+.cover-copy { flex: 1; }
+.cover-kicker { font-size: 7.5pt; letter-spacing: .28em; color: rgba(231, 181, 141, .8); margin-bottom: 7mm; }
+.cover-title { font-family: 'ZjSerif', serif; font-size: 45pt; font-weight: 550; line-height: 1.35; letter-spacing: .12em; color: #fbf6ea; margin: 0; }
+.cover-title span { display: block; color: #e8c396; font-size: 20pt; letter-spacing: .34em; margin-top: 3mm; font-weight: 400; }
+.cover-tagline { margin-top: 8mm; font-family: 'ZjSerif', serif; font-size: 11pt; line-height: 2; letter-spacing: .1em; color: rgba(245, 239, 226, .64); }
+.cover-art { width: 78mm; flex-shrink: 0; position: relative; }
+.cover-art img { display: block; width: 100%; border-radius: 4mm; transform: rotate(2.4deg); box-shadow: 0 12mm 20mm -8mm rgba(0, 0, 0, .62), 0 0 0 1mm rgba(245, 239, 226, .08); }
+.cover-art .art-seal { position: absolute; left: -6mm; bottom: 9mm; width: 16mm; height: 27mm; border: .35mm solid rgba(244, 231, 211, .55); border-radius: 2mm; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: 'ZjSerif', serif; font-size: 10pt; line-height: 1.55; color: #f1d8b5; background: rgba(29, 44, 36, .7); }
+.cover-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; padding-top: 8mm; border-top: .25mm solid rgba(245, 239, 226, .15); }
+.cover-bottom .ed { font-family: 'ZjSerif', serif; font-size: 10.5pt; letter-spacing: .07em; color: #f2eadc; }
+.cover-bottom .date { margin-top: 1.8mm; font-size: 7.5pt; letter-spacing: .14em; color: rgba(245, 239, 226, .45); }
+.cover-formats { display: flex; gap: 3mm; align-items: center; font-size: 6.5pt; letter-spacing: .14em; color: rgba(245, 239, 226, .55); }
+.cover-formats i { width: .8mm; height: .8mm; border-radius: 50%; background: rgba(231, 181, 141, .7); }
+
+/* TOC */
+.toc-head { margin-top: 14mm; display: flex; justify-content: space-between; align-items: flex-end; gap: 10mm; }
+.toc-head h1 { font-size: 30pt; margin: 2mm 0 0; }
+.toc-intro { max-width: 68mm; font-family: 'ZjSerif', serif; font-size: 9.8pt; line-height: 2; color: #6e685b; padding-left: 4mm; border-left: .5mm solid rgba(189, 90, 56, .5); }
+.toc-list { margin-top: 10mm; display: flex; flex-direction: column; }
+.toc-row { display: flex; align-items: baseline; gap: 4mm; padding: 3.6mm 0; border-bottom: .25mm dashed rgba(43, 43, 37, .13); }
+.toc-row .toc-n { font-family: 'ZjSerif', serif; font-style: italic; font-size: 11pt; color: #bd5a38; width: 8mm; flex-shrink: 0; }
+.toc-row .toc-t { font-family: 'ZjSerif', serif; font-size: 13pt; font-weight: 550; letter-spacing: .035em; color: #35362f; }
+.toc-row .toc-d { font-size: 7.5pt; color: #999182; margin-left: 3mm; letter-spacing: .02em; }
+.toc-row .toc-p { margin-left: auto; font-family: 'ZjSerif', serif; font-size: 10pt; color: #7f786b; }
+.toc-bottom { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 8mm; padding: 5mm 6mm; background: #1f3028; color: #f2ecdf; border-radius: 3mm; }
+.toc-bottom .tb-q { font-family: 'ZjSerif', serif; font-size: 10.5pt; letter-spacing: .05em; line-height: 1.8; }
+.toc-bottom .tb-brand { font-size: 6.8pt; letter-spacing: .2em; color: rgba(243, 236, 223, .48); white-space: nowrap; }
+
+/* Feature pieces */
+.flow { display: flex; align-items: stretch; gap: 3mm; margin-top: 2mm; }
+.flow-step { flex: 1; background: #fffdf8; border: .25mm solid rgba(43, 43, 37, .1); border-radius: 3mm; padding: 4.5mm 4mm; position: relative; }
+.flow-step .fs-no { font-family: 'ZjSerif', serif; font-style: italic; color: #bd5a38; font-size: 10pt; }
+.flow-step h4 { font-family: 'ZjSerif', serif; font-size: 10.5pt; margin: 1.5mm 0 1.5mm; font-weight: 600; letter-spacing: .025em; }
+.flow-step p { margin: 0; font-size: 8pt; line-height: 1.85; color: #696357; }
+.flow-arrow { align-self: center; color: rgba(189, 90, 56, .55); font-size: 12pt; flex-shrink: 0; }
+.pure-hero { position: relative; overflow: hidden; margin: 4mm 0 5mm; border-radius: 3mm; padding: 6mm 7mm; background: linear-gradient(120deg, #1e2e26, #2a4135); color: #f5efe2; }
+.pure-hero::after { content: '纸间'; position: absolute; right: 5mm; bottom: -7mm; font-family: 'ZjSerif', serif; font-size: 34pt; letter-spacing: .1em; color: rgba(245, 239, 226, .07); }
+.pure-hero .ph-line { font-family: 'ZjSerif', serif; font-size: 15pt; line-height: 1.75; letter-spacing: .04em; color: #f9f4e9; }
+.pure-hero .ph-sub { margin-top: 2.5mm; font-size: 8pt; line-height: 1.8; color: rgba(245, 239, 226, .58); max-width: 125mm; }
+.page-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: 7mm; align-items: start; }
+.diagram { position: relative; height: 80mm; border-radius: 3mm; background: #eae1d1; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.diagram .win { position: absolute; inset: 0; background: radial-gradient(60% 60% at 50% 45%, rgba(255, 255, 255, .45), transparent 70%); }
+.diagram .paper-sheet { position: relative; width: 54mm; height: 64mm; background: #fbf8f2; border-radius: 1mm; box-shadow: 0 5mm 12mm -5mm rgba(43, 34, 22, .4), 0 0 0 .25mm rgba(43, 34, 22, .08); padding: 6mm; }
+.diagram .paper-sheet .ln { height: 1.1mm; border-radius: 1mm; background: rgba(43, 43, 37, .13); margin-bottom: 2.2mm; }
+.diagram .paper-sheet .ln.short { width: 62%; }
+.diagram .paper-sheet .ln.accent { width: 24%; background: rgba(189, 90, 56, .5); margin-bottom: 4mm; }
+.diagram .resize-badge { position: absolute; right: 6mm; bottom: 6mm; display: flex; align-items: center; gap: 2mm; padding: 1.8mm 3mm; border-radius: 5mm; background: rgba(31, 48, 40, .86); color: #f5efe2; font-size: 7pt; letter-spacing: .04em; }
+.diagram .dim { position: absolute; left: 7mm; bottom: 7mm; font-family: 'ZjSerif', serif; font-size: 9pt; color: #6a6254; }
+.diagram .dim b { color: #a74c2d; font-weight: 500; }
+.size-list { display: flex; flex-direction: column; gap: 2.6mm; }
+.size-row { display: flex; align-items: center; gap: 3mm; padding: 3mm 0; border-bottom: .25mm dashed rgba(43, 43, 37, .12); }
+.size-row .sr-icon { width: 7mm; height: 7mm; border-radius: 2mm; background: rgba(189, 90, 56, .09); display: grid; place-items: center; color: #b15332; font-family: 'ZjSerif', serif; font-size: 9pt; flex-shrink: 0; }
+.size-row .sr-copy strong { display: block; font-family: 'ZjSerif', serif; font-size: 9.8pt; letter-spacing: .02em; color: #35362f; font-weight: 600; }
+.size-row .sr-copy span { display: block; font-size: 7.8pt; line-height: 1.75; color: #868071; margin-top: .6mm; }
+.preset-chips { display: flex; gap: 2mm; flex-wrap: wrap; margin-top: 2.5mm; }
+.preset-chip { padding: 1.5mm 2.8mm; border: .25mm solid rgba(43, 43, 37, .13); border-radius: 1.5mm; font-size: 7pt; color: #666053; }
+.preset-chip.active { background: #1f3028; color: #f5efe2; border-color: #1f3028; }
+.theme-dots { display: flex; gap: 3.5mm; margin-top: 2mm; }
+.theme-dot { display: flex; flex-direction: column; align-items: center; gap: 1.4mm; font-size: 7pt; color: #746d5f; }
+.theme-dot i { display: block; width: 13mm; height: 17mm; border-radius: 1.6mm; border: .25mm solid rgba(43, 43, 37, .1); position: relative; overflow: hidden; }
+.theme-dot i::before { content: '字'; position: absolute; left: 2mm; top: 2.8mm; font-family: 'ZjSerif', serif; font-size: 8pt; }
+.theme-dot i::after { content: ''; position: absolute; left: 2mm; right: 2mm; bottom: 3mm; height: .5mm; background: currentColor; opacity: .22; }
+.theme-dot .t-paper { background: #fbf8f2; color: #2c2a25; }
+.theme-dot .t-sepia { background: #f1e4cd; color: #453626; }
+.theme-dot .t-moss { background: #e9efe5; color: #24362c; }
+.theme-dot .t-night { background: #1d2022; color: #d8d1c3; }
+.check-list { list-style: none; margin: 0; padding: 0; }
+.check-list li { position: relative; padding-left: 5mm; margin-bottom: 2.2mm; font-size: 8.6pt; line-height: 1.85; color: #555146; }
+.check-list li::before { content: ''; position: absolute; left: 0; top: 2.4mm; width: 1.5mm; height: 1.5mm; border-radius: 50%; background: #bd5a38; opacity: .8; }
+.steps-big { display: flex; flex-direction: column; gap: 3mm; }
+.step-big { display: flex; gap: 4mm; align-items: flex-start; }
+.step-big .sb-n { flex-shrink: 0; width: 8mm; height: 8mm; border-radius: 50%; background: #1f3028; color: #f5efe2; display: grid; place-items: center; font-family: 'ZjSerif', serif; font-size: 9pt; margin-top: .6mm; }
+.step-big .sb-c h4 { font-family: 'ZjSerif', serif; font-size: 10pt; margin: .5mm 0 1mm; font-weight: 600; letter-spacing: .02em; }
+.step-big .sb-c p { margin: 0; font-size: 8.3pt; line-height: 1.85; color: #696357; }
+.shortcut-table { width: 100%; border-collapse: collapse; margin-top: 1mm; }
+.shortcut-table th { text-align: left; font-size: 6.8pt; letter-spacing: .14em; color: #9c9485; font-weight: 500; padding: 0 2mm 2mm 0; border-bottom: .3mm solid rgba(43, 43, 37, .14); }
+.shortcut-table td { padding: 2.5mm 2mm 2.5mm 0; border-bottom: .25mm solid rgba(43, 43, 37, .08); font-size: 8.4pt; color: #4a473d; vertical-align: top; }
+.shortcut-table td:last-child { white-space: nowrap; color: #7e776a; }
+.footer-big { margin-top: 7mm; background: #1f3028; color: #f4eddf; border-radius: 3mm; padding: 5.5mm 6mm; display: flex; align-items: center; justify-content: space-between; gap: 8mm; }
+.footer-big .fb-q { font-family: 'ZjSerif', serif; font-size: 11pt; letter-spacing: .06em; }
+.footer-big .fb-brand { font-size: 6.5pt; letter-spacing: .2em; color: rgba(244, 237, 223, .5); white-space: nowrap; }
+.three-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4mm; margin-top: 3mm; }
+.mini-card { padding: 4.5mm; background: #fffdf8; border: .25mm solid rgba(43, 43, 37, .09); border-radius: 2.5mm; }
+.mini-card .mc-icon { width: 8mm; height: 8mm; border-radius: 2mm; display: grid; place-items: center; background: rgba(189, 90, 56, .08); color: #b15332; font-family: 'ZjSerif', serif; font-size: 11pt; margin-bottom: 3mm; }
+.mini-card h4 { font-family: 'ZjSerif', serif; font-size: 10pt; margin: 0 0 1.5mm; font-weight: 600; }
+.mini-card p { font-size: 7.9pt; line-height: 1.85; color: #6f695c; margin: 0; }
+.two-col-note { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; align-items: start; }
+.sample-quote { font-family: 'ZjSerif', serif; font-size: 10.5pt; line-height: 1.95; color: #4a473e; padding: 4mm 5mm; border-left: .7mm solid #bd5a38; background: rgba(189, 90, 56, .045); border-radius: 0 2mm 2mm 0; }
+.sample-note { margin-top: 3mm; padding: 3mm 4mm; background: rgba(189, 90, 56, .055); border-radius: 2mm; font-size: 8pt; color: #6d6557; }
+.sample-note b { color: #a44d2f; font-weight: 500; margin-right: 1.5mm; }
+</style>
+</head>
+<body>
+
+<!-- 01 · Cover -->
+<section class="page cover" id="cover">
+  <div class="cover-inner">
+    <div class="cover-brand">
+      <img src="../../build/icon.png" alt="纸间图标" />
+      <div>
+        <div class="cb-name">纸间</div>
+        <div class="cb-sub">BETWEEN PAGES</div>
+      </div>
+    </div>
+    <div class="cover-rule"></div>
+    <div class="cover-main">
+      <div class="cover-copy">
+        <div class="cover-kicker">A READER THAT LEAVES ONLY THE PAGE</div>
+        <div class="cover-title">使用手册<span>只留书页</span></div>
+        <div class="cover-tagline">一个人，一本书，一段安静的时间。<br />把世界调成静音，只留下纸面与文字。</div>
+      </div>
+      <div class="cover-art">
+        <img src="../../resources/demo/_illustration-window.png" alt="窗边的光与书" />
+        <div class="art-seal"><span>纸</span><span>间</span></div>
+      </div>
+    </div>
+    <div class="cover-bottom">
+      <div>
+        <div class="ed">纸间编辑部 · 编</div>
+        <div class="date">第一版 · 2026 年 12 月</div>
+      </div>
+      <div class="cover-formats"><span>EPUB</span><i></i><span>TXT</span><i></i><span>PDF</span><i></i><span>FONTS</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · TOC -->
+<section class="page" id="toc">
+  <div class="page-head"><span class="ph-brand"><span class="ph-dot"></span>纸间 · 使用手册</span><span>CONTENTS</span><span class="ph-rule"></span></div>
+  <div class="toc-head">
+    <div>
+      <div class="kicker">A SMALL GUIDE TO SLOW READING</div>
+      <h1>目录</h1>
+    </div>
+    <div class="toc-intro">阅读本来是很简单的事。<br />这份手册不教你“如何高效”，只想把纸间里那些安静的小功能，一一指给你看。</div>
+  </div>
+  <div class="toc-list">
+    <a class="toc-row" href="#import"><span class="toc-n">01</span><span class="toc-t">把书放上书架</span><span class="toc-d">EPUB · TXT · PDF，或直接拖进窗口</span><span class="toc-p">03</span></a>
+    <a class="toc-row" href="#read"><span class="toc-n">02</span><span class="toc-t">翻开一本书，开始读</span><span class="toc-d">目录、翻页、进度与阅读计时</span><span class="toc-p">04</span></a>
+    <a class="toc-row" href="#pure"><span class="toc-n">03</span><span class="toc-t">只留书页</span><span class="toc-d">纸间最想留给你的一种阅读方式</span><span class="toc-p">05</span></a>
+    <a class="toc-row" href="#size"><span class="toc-n">04</span><span class="toc-t">随意改变书页的大小</span><span class="toc-d">跟随窗口、自定义尺寸与自由拖拽</span><span class="toc-p">06</span></a>
+    <a class="toc-row" href="#fonts"><span class="toc-n">05</span><span class="toc-t">让文字更像你</span><span class="toc-d">导入字体、排版、主题与纸色</span><span class="toc-p">07</span></a>
+    <a class="toc-row" href="#notes"><span class="toc-n">06</span><span class="toc-t">留下读过的痕迹</span><span class="toc-d">书签、摘录、想法与全书搜索</span><span class="toc-p">08</span></a>
+    <a class="toc-row" href="#keys"><span class="toc-n">07</span><span class="toc-t">快捷键与本地数据</span><span class="toc-d">指头记得就好；你的书只属于你</span><span class="toc-p">09</span></a>
+  </div>
+  <div style="flex:1"></div>
+  <div class="toc-bottom">
+    <div class="tb-q">“慢，不是把钟拨回去，是把心放回此刻。”</div>
+    <div class="tb-brand">纸间 · BETWEEN PAGES</div>
+  </div>
+  <div class="page-foot"><span>只留书页，把世界调成静音。</span><span class="page-num">02</span></div>
+</section>
+
+<!-- 03 · Import -->
+<section class="page" id="import">
+  <div class="page-head"><span class="ph-brand"><span class="ph-dot"></span>纸间 · 使用手册</span><span>01 / 把书放上书架</span><span class="ph-rule"></span></div>
+  <div class="chapter-kicker"><span class="chapter-no">01</span><span class="kicker">MAKE ROOM FOR BOOKS</span></div>
+  <h1>把书放上书架</h1>
+  <div class="lead"> ePub、TXT、PDF，还有你喜欢的那款字体——<br />轻轻放进来，它们就会安静地留在本机，等你翻开。</div>
+  <div class="grid-2">
+    <div class="card">
+      <h3><span class="num">一</span>导入一本书</h3>
+      <p>打开纸间，在「我的书架」右上角点击 <strong>导入书籍</strong>，在文件窗口里一次选中一本或多本书。它们会立即出现在书架上，封面、书名与作者会自动整理好。</p>
+      <p>也可以更直接一点：把文件从资源管理器里拖进纸间窗口。看到“把书放在这里”的提示后松开鼠标就好。</p>
+      <div style="margin-top: 3mm;"><span class="tag orange-tag">EPUB</span><span class="tag orange-tag">TXT</span><span class="tag orange-tag">PDF</span></div>
+    </div>
+    <div class="card warm">
+      <h3><span class="num">二</span>三种格式，各得其所</h3>
+      <ul>
+        <li><strong>EPUB</strong>：重新排版，按你的窗口、字号与字体自由流动，自带目录与封面。</li>
+        <li><strong>TXT</strong>：自动识别 UTF-8 / UTF-16 / GB18030 / Big5 等编码，并尝试按“第…章”等标题分章。</li>
+        <li><strong>PDF</strong>：保留原版版式与分页，逐页呈现，可搜索文字、添加书签。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="three-cards">
+    <div class="mini-card"><div class="mc-icon">封</div><h4>封面与信息</h4><p>EPUB 与 PDF 会读取内嵌封面；TXT 会得到一张为书名量身绘制的纸页封面。</p></div>
+    <div class="mini-card"><div class="mc-icon">重</div><h4>重复与损坏</h4><p>已在书架里的同一本书会自动略过；无法解析的文件会给出提示，不会弄乱你的书架。</p></div>
+    <div class="mini-card"><div class="mc-icon">藏</div><h4>一直在书架上</h4><p>重新打开纸间，书还在原处。阅读进度、书签和摘录也会一起留着。</p></div>
+  </div>
+  <div class="note-line"><strong>一个小提醒：</strong>书架里的“移除书籍”只会把书从纸间移走，并清理纸间里的进度与笔记，不会删除电脑里的原始文件。</div>
+  <div class="page-foot"><span>纸间 · 只留书页</span><span class="page-num">03</span></div>
+</section>
+
+<!-- 04 · Read -->
+<section class="page" id="read">
+  <div class="page-head"><span class="ph-brand"><span class="ph-dot"></span>纸间 · 使用手册</span><span>02 / 翻开一本书</span><span class="ph-rule"></span></div>
+  <div class="chapter-kicker"><span class="chapter-no">02</span><span class="kicker">OPEN A BOOK</span></div>
+  <h1>翻开一本书，开始读</h1>
+  <div class="lead">在书架上点一下封面，就进入了阅读。<br />不需要先设置什么，先读起来，剩下的边读边调。</div>
+  <div class="page-grid">
+    <div>
+      <div class="card">
+        <h3><span class="num">1</span>阅读界面一览</h3>
+        <p>顶部是书名与工具：目录与笔记、全书搜索、<strong>Aa 排版</strong>、<strong>尺子 · 书页大小</strong>，以及最特别的「只留书页」。底部是本章位置、上一页 / 下一页、进度滑杆、书签与阅读百分比。</p>
+        <p>点击左上角的返回箭头回到书架；再次打开这本书时，会回到上次停下的那一页。</p>
+      </div>
+      <div class="card" style="margin-top: 4mm;">
+        <h3><span class="num">2</span>翻页的几种方式</h3>
+        <ul>
+          <li>按 <kbd>←</kbd> / <kbd>→</kbd>，或 <kbd>PageUp</kbd> / <kbd>PageDown</kbd>。</li>
+          <li>按 <kbd>空格</kbd> 向后翻一页，<kbd>Shift</kbd> + <kbd>空格</kbd> 往回翻。</li>
+          <li>拖动底部进度滑杆，或点击页码回到书页任意位置。</li>
+          <li>在目录里选择章节，在搜索结果里点一下，就直接落到那一页。</li>
+        </ul>
+      </div>
+    </div>
+    <div>
+      <div class="card dark">
+        <div class="kicker" style="color: #e6b58d;">READING, NOT MANAGING</div>
+        <h3 style="color: #fbf5e9; margin-top: 2mm; font-size: 14pt;">书页会替你记得</h3>
+        <p>你的阅读位置、所在章节与总进度会随着翻页自动保存。下次打开，纸间直接回到你合上书的那一页——不用书签，也不用记住页码。</p>
+        <p>侧栏的“今日阅读”会安静地记录你停留的时间。不是任务，只是一个“今天也读了几页”的小小回声。</p>
+      </div>
+      <div class="card warm" style="margin-top: 4mm;">
+        <h3><span class="num">3</span>随手夹一枚书签</h3>
+        <p>遇到想再回来的地方，点右下角的<strong>书签</strong>，或按 <kbd>B</kbd>。书签会记住所在章节与页内位置；即便之后换了字号、拉了窗口，再点它，纸间仍会带你回到那段文字附近。</p>
+        <p>所有书签都汇总在左侧「摘录与笔记」里，也可以直接在阅读页的侧栏中查看、跳转或删除。</p>
+      </div>
+    </div>
+  </div>
+  <div class="flow" style="margin-top: 7mm;">
+    <div class="flow-step"><div class="fs-no">A</div><h4>翻到书末</h4><p>最后点击返回，进度会显示“已读完”。想重读，直接拖动进度回到开头。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-no">B</div><h4>换一本书</h4><p>书架会按最近阅读排序；页面顶部“继续上次的阅读”总是等你回来。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-no">C</div><h4>找回读过的句子</h4><p>侧栏的“摘录”保存着你在文字书里留下的高亮与想法。</p></div>
+  </div>
+  <div class="page-foot"><span>纸间 · 只留书页</span><span class="page-num">04</span></div>
+</section>
+
+<!-- 05 · Pure mode -->
+<section class="page" id="pure">
+  <div class="page-head"><span class="ph-brand"><span class="ph-dot"></span>纸间 · 使用手册</span><span>03 / 只留书页</span><span class="ph-rule"></span></div>
+  <div class="chapter-kicker"><span class="chapter-no">03</span><span class="kicker">ONLY THE PAGE REMAINS</span></div>
+  <h1>只留书页</h1>
+  <div class="lead">没有标题栏，没有按钮，没有边框，也没有影子。<br />当阅读开始，整扇窗口只剩书页与文字。</div>
+  <div class="pure-hero">
+    <div class="ph-line">“工具的好，不在于它替人做了多少，<br />而在于它知道什么时候该退到后面去。”</div>
+    <div class="ph-sub">「只留书页」是纸间的纯净阅读模式：书页会铺满整个窗口，纸张的颜色从文字一直延伸到屏幕边缘。你看到的不是阅读器，只是正在读的那一页。</div>
+  </div>
+  <div class="flow">
+    <div class="flow-step"><div class="fs-no">01</div><h4>进入</h4><p>点右上角的「只留书页」，或按键盘 <kbd>P</kbd>。所有工具、侧栏与边框会一起退场。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-no">02</div><h4>阅读与翻页</h4><p>按 <kbd>←</kbd> / <kbd>→</kbd>、<kbd>空格</kbd> 翻页；轻点页面左右空白处也可以。顶部会短暂出现一行手势提示，随后隐去。</p></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-step"><div class="fs-no">03</div><h4>退出</h4><p>按 <kbd>Esc</kbd> 或 <kbd>P</kbd> 回到完整界面；原来的窗口大小会被小心地恢复。</p></div>
+  </div>
+  <div class="grid-2" style="margin-top: 7mm;">
+    <div class="card">
+      <h3><span class="num">留白</span>只显示书本区域</h3>
+      <p>纯净模式会隐藏顶部工具栏、底部进度条、侧栏与所有边框；书页的圆角、投影与窗口内边距一并取消，纸色铺满窗口。没有“阅读器的框”，只剩下书本本身。</p>
+      <p>书页内部仍保留舒适的版心：当窗口很宽时，正文会自动收束在约 900 px 的阅读栏内并居中；把窗口收窄，文字重新排版，页数随之变化。</p>
+    </div>
+    <div class="card dark">
+      <h3 style="color:#fbf5e9;">小细节</h3>
+      <ul>
+        <li>纯净模式下按 <kbd>F11</kbd> 可进入 / 退出全屏，书页继续铺满整块屏幕。</li>
+        <li>按 <kbd>B</kbd> 仍可给当前页夹上书签，不需要先退出纯净模式。</li>
+        <li>拖选文字会浮出高亮与“写想法”工具条；写下的摘录会保存，退出纯净模式后可在侧栏查看。</li>
+        <li>PDF 也能使用纯净模式：原版页面会随窗口等比缩放，四周不出现边框。</li>
+      </ul>
+    </div>
+  </div>
+  <div class="note-line"><strong>读到一半想调整？</strong>纯净模式里同样可以直接拖动窗口边缘改变书页大小；按 <kbd>Esc</kbd> 回来后，仍想继续调整版面，可在“尺子 · 书页大小”里慢慢改。</div>
+  <div class="page-foot"><span>纸间 · 只留书页</span><span class="page-num">05</span></div>
+</section>
+
+<!-- 06 · Size -->
+<section class="page" id="size">
+  <div class="page-head"><span class="ph-brand"><span class="ph-dot"></span>纸间 · 使用手册</span><span>04 / 改变书页的大小</span><span class="ph-rule"></span></div>
+  <div class="chapter-kicker"><span class="chapter-no">04</span><span class="kicker">A PAGE THAT FITS YOU</span></div>
+  <h1>随意改变书页的大小</h1>
+  <div class="lead">书页不是一个固定尺寸的盒子。<br />宽一点、窄一点、高一点、矮一点——它应该长成你此刻觉得舒服的样子。</div>
+  <div class="page-grid">
+    <div class="diagram">
+      <div class="win"></div>
+      <div class="paper-sheet">
+        <div class="ln accent"></div>
+        <div class="ln"></div><div class="ln"></div><div class="ln short"></div>
+        <div class="ln"></div><div class="ln"></div><div class="ln"></div><div class="ln short"></div>
+        <div class="ln"></div><div class="ln"></div>
+      </div>
+      <div class="resize-badge">↔ 拖动任意一条边或一个角</div>
+      <div class="dim">当前书页 <b>760 × 760</b> px</div>
+    </div>
+    <div class="size-list">
+      <div class="size-row"><span class="sr-icon">纯</span><div class="sr-copy"><strong>在纯净模式里，拖窗口就是改书页</strong><span>书页始终铺满窗口。抓住任意一条边或一个角拖动，尺寸即时变化、文字即时重排，没有边框挡着你。</span></div></div>
+      <div class="size-row"><span class="sr-icon">随</span><div class="sr-copy"><strong>跟随窗口可用空间</strong><span>在“尺子 · 书页大小”里打开这个开关：窗口拉大，书页变宽；打开侧栏，书页自动让出位置。</span></div></div>
+      <div class="size-row"><span class="sr-icon">定</span><div class="sr-copy"><strong>自定义宽 × 高</strong><span>关掉开关后，可以用滑杆或直接输入像素值，精确设定书页的宽与高。超出窗口时会自动收进可用区域。</span></div></div>
+    </div>
+  </div>
+  <div class="grid-2" style="margin-top: 5mm;">
+    <div class="card warm">
+      <h3>四种预设，一键切换</h3>
+      <div class="preset-chips"><span class="preset-chip">小巧 560 × 680</span><span class="preset-chip active">舒适 760 × 760</span><span class="preset-chip">宽幅 980 × 760</span><span class="preset-chip">大页 1160 × 960</span></div>
+      <p style="margin-top: 3mm;">预设只是起点。拖动窗口或直接输入数字，可以把书页改成任何你想要的大小；尺寸会与排版设置一起保留下来。</p>
+    </div>
+    <div class="card">
+      <h3>PDF 也照顾到了</h3>
+      <p>PDF 页面保持原比例：默认“整页”显示，让整张纸完整落在书页里；切换为“适合宽度”后，页面按可用宽度铺开，上下滚动查看余下内容。</p>
+      <p>调整书页大小时，PDF 会重新渲染到清晰尺寸，不会把小图硬拉大。</p>
+    </div>
+  </div>
+  <div class="note-line"><strong>试试看：</strong>打开一本书进入“只留书页”，把窗口拉成一个竖长条——文字会重新分行，每页的字数随之变化；再把窗口拉宽，版心会自动收束，读起来仍然轻松。</div>
+  <div class="page-foot"><span>纸间 · 只留书页</span><span class="page-num">06</span></div>
+</section>
+
+<!-- 07 · Fonts -->
+<section class="page" id="fonts">
+  <div class="page-head"><span class="ph-brand"><span class="ph-dot"></span>纸间 · 使用手册</span><span>05 / 字体与排版</span><span class="ph-rule"></span></div>
+  <div class="chapter-kicker"><span class="chapter-no">05</span><span class="kicker">TYPE &amp; VOICE</span></div>
+  <h1>让文字更像你</h1>
+  <div class="lead">换一款字，换一种读进去的心情。<br />纸间自带思源宋体、思源黑体与系统楷体，也欢迎你带自己的字体来。</div>
+  <div class="page-grid">
+    <div>
+      <div class="card">
+        <h3><span class="num">一</span>导入你喜欢的字体</h3>
+        <p>在左侧打开「字体」，点击 <strong>导入字体</strong>，或把字体文件拖进页面。支持 <strong>TTF、OTF、WOFF、WOFF2</strong> 四种格式，可一次导入多款。</p>
+        <p>导入后可立即预览“山川异域，风月同天”，点“设为默认”就会用于之后的阅读；也可以在阅读页的 <strong>Aa 排版</strong> 面板里临时切换。字体文件只保存在本机。</p>
+      </div>
+      <div class="card" style="margin-top: 4mm;">
+        <h3><span class="num">二</span>把版色调到舒服</h3>
+        <div class="theme-dots">
+          <div class="theme-dot"><i class="t-paper"></i><span>素纸</span></div>
+          <div class="theme-dot"><i class="t-sepia"></i><span>暖棕</span></div>
+          <div class="theme-dot"><i class="t-moss"></i><span>松间</span></div>
+          <div class="theme-dot"><i class="t-night"></i><span>夜墨</span></div>
+        </div>
+        <p style="margin-top: 4mm;">纸张底色、文字与强调色会一起变化；夜间模式下，PDF 也会自动反色，减少刺眼的亮白。</p>
+      </div>
+    </div>
+    <div>
+      <div class="card dark">
+        <div class="kicker" style="color:#e6b58d;">THE AA PANEL</div>
+        <h3 style="color:#fbf5e9; margin-top:2mm;">阅读时随手调整</h3>
+        <p>点击顶部的 <strong>Aa</strong>，所有排版开关都在这里：</p>
+        <ul>
+          <li><strong>字体</strong>：内置字体与你导入的字体，即点即换。</li>
+          <li><strong>字号</strong>：13–38 px 滑杆，或用 <kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd> 微调；<kbd>Ctrl</kbd> + <kbd>0</kbd> 回到 19 px。</li>
+          <li><strong>行距 / 段距</strong>：行与行、段与段之间的呼吸。</li>
+          <li><strong>对齐与首行缩进</strong>：中文长篇可以两端对齐、首行缩进两字，也可以左对齐更清爽。</li>
+          <li><strong>主题</strong>：素纸、暖棕、松间、夜墨。</li>
+        </ul>
+        <p style="color: rgba(244,237,223,.52);">不想要这些调整时，点面板底部的“恢复默认排版”。</p>
+      </div>
+      <div class="card warm" style="margin-top: 4mm;">
+        <h3>一个排版的小坚持</h3>
+        <p>无论窗口多宽，正文的版心都不会无限拉长：纸间把阅读栏收在约 900 px 以内，再宽的部分留给留白。长句仍然好读，眼睛不必来回“划船”。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note-line"><strong>字体小贴士：</strong>请尽量使用完整的字体文件（而不是只包含少数字形的子集），这样书里的生僻字也能正常显示。如果预览没有变化，试着重新打开这本书。</div>
+  <div class="page-foot"><span>纸间 · 只留书页</span><span class="page-num">07</span></div>
+</section>
+
+<!-- 08 · Notes -->
+<section class="page" id="notes">
+  <div class="page-head"><span class="ph-brand"><span class="ph-dot"></span>纸间 · 使用手册</span><span>06 / 读过的痕迹</span><span class="ph-rule"></span></div>
+  <div class="chapter-kicker"><span class="chapter-no">06</span><span class="kicker">TRACES OF READING</span></div>
+  <h1>留下读过的痕迹</h1>
+  <div class="lead">那些让你停了一停的句子，值得被单独留下来。<br />涂上颜色，写两句当时的想法，或者只是夹一枚书签。</div>
+  <div class="page-grid">
+    <div>
+      <div class="card">
+        <h3><span class="num">一</span>选中文字，留下摘录</h3>
+        <p>在 EPUB 或 TXT 的正文里拖选一句话，松手后会浮出一个深色小工具条：</p>
+        <p><span class="tag" style="background:#f2dc9a;color:#3a3426;border-color:transparent;">暖金</span><span class="tag" style="background:#f4cbc0;color:#4c302b;border-color:transparent;">绯樱</span><span class="tag" style="background:#cee1c6;color:#314434;border-color:transparent;">松绿</span><span class="tag" style="background:#c8dcea;color:#2d3d49;border-color:transparent;">雾蓝</span> 直接点一个色点，就留下高亮摘录；点「写想法」，可以边留高亮边写一段笔记。</p>
+        <p>再点一下正文里的高亮，阅读侧栏会打开到「摘录」并定位到这一条；你可以修改想法、换颜色或删除它。</p>
+      </div>
+      <div class="card warm" style="margin-top: 4mm;">
+        <h3><span class="num">二</span>搜索整本书</h3>
+        <p>点击顶部的放大镜，或按 <kbd>Ctrl</kbd> + <kbd>F</kbd>，在侧栏里输入关键词。结果会显示所在的章节或页码，以及前后文；点任意一条，便落到书中的那一处。</p>
+        <p>PDF 同样支持全文搜索，需要时会逐页寻找并显示进度。</p>
+      </div>
+    </div>
+    <div>
+      <div class="sample-quote">纸页有一种很老的耐心——它不催你，不提醒你有多少条未读，也不因为被合上而失落。你翻到哪一页，它就亮在哪一页。</div>
+      <div class="sample-note"><b>想法</b>读到这一句的时候，窗外正好有风。想把“耐心”两个字圈起来，留到明天再看一遍。</div>
+      <div class="card" style="margin-top: 5mm;">
+        <h3>摘录与笔记，都在一处</h3>
+        <p>左侧导航的「摘录与笔记」汇总了整座书架的痕迹：可以按书筛选，查看摘录原文与想法，也可单独查看所有书签。点“回到原文”或点卡片，就能直接回到读到的位置。</p>
+        <p>删除摘录或书签不会影响书籍本身；删除书籍时，它们会随书一起被清理。</p>
+      </div>
+      <div class="card dark" style="margin-top: 4mm;">
+        <div class="kicker" style="color:#e6b58d;">ABOUT PDF</div>
+        <p style="margin-top: 2mm;">PDF 保留原版版式，像扫描纸页一样逐页呈现。因此纸间暂时不在 PDF 上做文字摘录，但保留了<strong style="color:#f5e4ce; font-weight:500;">书签</strong>与<strong style="color:#f5e4ce; font-weight:500;">全文搜索</strong>，让你仍能标记和找到重要内容。</p>
+      </div>
+    </div>
+  </div>
+  <div class="note-line"><strong>关于高亮：</strong>摘录会以真正的文字高亮重新绘制在书页上，不改变排版与分页。同一段文字只需留一次——再次选择时，纸间会提醒你去编辑原来的那一条。</div>
+  <div class="page-foot"><span>纸间 · 只留书页</span><span class="page-num">08</span></div>
+</section>
+
+<!-- 09 · Shortcuts -->
+<section class="page" id="keys">
+  <div class="page-head"><span class="ph-brand"><span class="ph-dot"></span>纸间 · 使用手册</span><span>07 / 快捷键与数据</span><span class="ph-rule"></span></div>
+  <div class="chapter-kicker"><span class="chapter-no">07</span><span class="kicker">KEYS &amp; QUIET DATA</span></div>
+  <h1>快捷键与本地数据</h1>
+  <div class="lead">阅读时不用到处找按钮，指头记得就好。<br />你的书、字体、进度和笔记，只留在这台电脑上。</div>
+  <div class="page-grid">
+    <div>
+      <div class="card">
+        <h3><span class="num">一</span>阅读快捷键</h3>
+        <table class="shortcut-table">
+          <thead><tr><th>操作</th><th>按键</th></tr></thead>
+          <tbody>
+            <tr><td>上一页 / 下一页</td><td><kbd>←</kbd> <kbd>→</kbd> 或 <kbd>PageUp</kbd> <kbd>PageDown</kbd></td></tr>
+            <tr><td>下一页 / 上一页</td><td><kbd>空格</kbd> / <kbd>Shift</kbd> + <kbd>空格</kbd></td></tr>
+            <tr><td>进入 / 退出「只留书页」</td><td><kbd>P</kbd></td></tr>
+            <tr><td>退出纯净模式 / 收起面板 / 返回书架</td><td><kbd>Esc</kbd></td></tr>
+            <tr><td>添加 / 取下当前页书签</td><td><kbd>B</kbd></td></tr>
+            <tr><td>打开 / 收起目录</td><td><kbd>T</kbd></td></tr>
+            <tr><td>全书搜索</td><td><kbd>Ctrl</kbd> + <kbd>F</kbd></td></tr>
+            <tr><td>增大 / 减小字号</td><td><kbd>Ctrl</kbd> + <kbd>+</kbd> / <kbd>-</kbd></td></tr>
+            <tr><td>恢复默认字号</td><td><kbd>Ctrl</kbd> + <kbd>0</kbd></td></tr>
+            <tr><td>全屏切换</td><td><kbd>F11</kbd></td></tr>
+            <tr><td>回到首页 / 末页</td><td><kbd>Home</kbd> / <kbd>End</kbd></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div>
+      <div class="card warm">
+        <h3>书上发生的事，留在本机</h3>
+        <p>纸间不需要登录，不需要联网，也没有云端书架。你导入的书与字体，会复制到本机的数据目录里；阅读进度、书签、摘录与设置保存在同一个本地状态文件中。</p>
+        <p>数据位置：<br /><span style="font-family: Consolas, monospace; font-size: 7.5pt; color:#7b7467;">%APPDATA%\ZhijianReader</span></p>
+        <p>想备份或换电脑？把整个文件夹复制走即可。</p>
+      </div>
+      <div class="card" style="margin-top: 4mm;">
+        <h3>回到最初的样子</h3>
+        <p>在「设置」里，可以恢复默认阅读偏好（主题、字号、行距、书页尺寸），你的书籍、书签与摘录不会受影响。</p>
+        <p>移除书籍时，原文件不受影响；书签和摘录随书清理。移除字体后，若它正被用作默认字体，会回到内置的思源宋体。</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer-big">
+    <div class="fb-q">“慢慢读。日子很长，书页也是。”</div>
+    <div class="fb-brand">纸间 · ONLY THE PAGE REMAINS</div>
+  </div>
+  <div style="margin-top: 7mm; text-align:center; font-family:'ZjSerif', serif; font-size: 8pt; letter-spacing: .12em; color: #9a9284;">纸间 1.0 · 为 Windows 而作 · 使用手册到此结束</div>
+  <div class="page-foot"><span>纸间 · 只留书页</span><span class="page-num">09</span></div>
+</section>
+
+</body>
+</html>

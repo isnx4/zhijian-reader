@@ -1,0 +1,294 @@
+/* ------------------------------------------------------------------ */
+/* Confirm dialog                                                      */
+/* ------------------------------------------------------------------ */
+.confirm-dialog {
+  position: relative;
+  width: min(430px, 92vw);
+  padding: 28px 28px 22px;
+  border-radius: 18px;
+  background: #fbf8f3;
+  color: var(--ink);
+  box-shadow: 0 34px 80px -24px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  animation: dialogIn 0.22s cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+
+@keyframes dialogIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.confirm-dialog .modal-x {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+}
+
+.confirm-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: rgba(40, 38, 32, 0.06);
+  color: var(--ink-soft);
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+
+.confirm-icon.is-danger {
+  background: rgba(178, 71, 50, 0.09);
+  color: #b54935;
+}
+
+.confirm-dialog h2 {
+  margin: 0 0 9px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 550;
+  letter-spacing: 0.025em;
+  color: #2d2e28;
+  line-height: 1.45;
+}
+
+.confirm-dialog p {
+  margin: 0 0 21px;
+  color: #777064;
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.confirm-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.confirm-actions .btn {
+  height: 36px;
+  padding: 0 15px;
+  font-size: 13.5px;
+}
+
+/* ------------------------------------------------------------------ */
+/* Note composer                                                       */
+/* ------------------------------------------------------------------ */
+.note-layer {
+  background: rgba(19, 25, 22, 0.6);
+  backdrop-filter: blur(8px);
+}
+
+.note-composer {
+  width: min(560px, 94vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px 26px 20px;
+  border-radius: 19px;
+  background: #fbf8f2;
+  color: var(--ink);
+  box-shadow: 0 40px 90px -26px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(255, 255, 255, 0.55) inset;
+  animation: dialogIn 0.24s cubic-bezier(0.2, 0.75, 0.3, 1) both;
+}
+
+.note-composer-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.note-composer-head h2 {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-size: 23px;
+  font-weight: 550;
+  letter-spacing: 0.035em;
+  color: #2d2e28;
+}
+
+.note-composer-quote {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 12px 14px 12px 36px;
+  border-radius: 10px;
+  border-left: 3px solid var(--accent);
+  background: rgba(190, 90, 56, 0.045);
+  max-height: 132px;
+  overflow-y: auto;
+}
+
+.note-composer-quote .quote-mark {
+  position: absolute;
+  left: 13px;
+  top: 14px;
+  color: rgba(190, 90, 56, 0.48);
+}
+
+.note-composer-quote p {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  line-height: 1.95;
+  letter-spacing: 0.015em;
+  color: #47443b;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.note-composer-field {
+  position: relative;
+}
+
+.note-composer-field label {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  margin-bottom: 6px;
+  color: #3e3d36;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.note-composer-field label span {
+  color: #a0998c;
+  font-size: 12.5px;
+  font-weight: 400;
+}
+
+.note-composer textarea {
+  display: block;
+  width: 100%;
+  min-height: 108px;
+  padding: 11px 12px;
+  border: 1px solid rgba(40, 38, 32, 0.12);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.62);
+  color: #33332e;
+  font-family: var(--font-ui);
+  font-size: 14.5px;
+  line-height: 1.85;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+}
+
+.note-composer textarea::placeholder {
+  color: #b3ab9c;
+}
+
+.note-composer textarea:focus {
+  border-color: rgba(190, 90, 56, 0.45);
+  background: #fffdf9;
+  box-shadow: 0 0 0 3px rgba(190, 90, 56, 0.075);
+}
+
+.note-char-count {
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  color: #b0a898;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  pointer-events: none;
+}
+
+.note-composer-colors {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.note-composer-colors > span {
+  font-size: 13px;
+  color: #7c7568;
+}
+
+.color-options {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.color-option {
+  display: grid;
+  place-items: center;
+  width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 50%;
+  color: #3c392f;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+  box-shadow: inset 0 0 0 1px rgba(40, 38, 32, 0.08);
+}
+
+.color-option:hover {
+  transform: scale(1.1);
+}
+
+.color-option.is-active {
+  box-shadow: 0 0 0 2px #fbf8f2, 0 0 0 3.5px #4c4a41;
+  transform: scale(1.04);
+}
+
+.note-composer-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 13px;
+  border-top: 1px solid rgba(40, 38, 32, 0.075);
+}
+
+.note-key-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #aaa292;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.note-key-hint kbd {
+  height: 17px;
+  min-width: 17px;
+  padding: 0 4px;
+  font-size: 12px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.note-composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.note-composer-actions .btn {
+  height: 35px;
+  padding: 0 13px;
+  font-size: 13.5px;
+}
+
+@media (max-width: 620px) {
+  .note-composer-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+  }
+
+  .note-key-hint {
+    justify-content: center;
+  }
+}

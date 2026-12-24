@@ -1,0 +1,105 @@
+; 纸间 · Windows per-user installer
+; Built with NSIS 3.10 (Unicode). See scripts/build-installer.ps1.
+Unicode true
+!include "MUI2.nsh"
+
+!ifndef VERSION
+  !define VERSION "1.3.1"
+!endif
+!ifndef SOURCE
+  !error "SOURCE must point to the assembled portable app folder"
+!endif
+!ifndef OUTFILE
+  !error "OUTFILE must be defined"
+!endif
+!ifndef ICON
+  !error "ICON must be defined"
+!endif
+
+!define APP_NAME "纸间"
+!define APP_EXE "Zhijian.exe"
+!define APP_PUBLISHER "纸间 · Between Pages"
+!define UNINSTALL_KEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\Zhijian"
+
+Name "${APP_NAME} ${VERSION}"
+Caption "${APP_NAME} 安装程序"
+BrandingText "${APP_NAME} · 只留书页"
+OutFile "${OUTFILE}"
+InstallDir "$LOCALAPPDATA\Programs\Zhijian"
+InstallDirRegKey HKCU "Software\Zhijian" "InstallDir"
+RequestExecutionLevel user
+ShowInstDetails show
+ShowUninstDetails show
+SetCompressor /SOLID lzma
+
+VIProductVersion "1.3.1.0"
+VIAddVersionKey /LANG=2052 "ProductName" "${APP_NAME}"
+VIAddVersionKey /LANG=2052 "ProductVersion" "${VERSION}"
+VIAddVersionKey /LANG=2052 "FileDescription" "${APP_NAME} — 只留书页的 Windows 阅读器"
+VIAddVersionKey /LANG=2052 "FileVersion" "${VERSION}"
+VIAddVersionKey /LANG=2052 "CompanyName" "${APP_PUBLISHER}"
+VIAddVersionKey /LANG=2052 "LegalCopyright" "纸间 · Between Pages"
+
+!define MUI_ICON "${ICON}"
+!define MUI_UNICON "${ICON}"
+!define MUI_ABORTWARNING
+!define MUI_WELCOMEPAGE_TITLE "把书页，留在最安静的地方"
+!define MUI_WELCOMEPAGE_TEXT "纸间是一款只留书页的 Windows 阅读器。$\r$\n$\r$\n导入 EPUB、TXT、PDF 与喜欢的字体；在「只留书页」中，标题栏、边框和按钮会一起退场，书页铺满窗口，拖一拖窗口边缘，就能把页面改成任何你想要的大小。$\r$\n$\r$\n所有书籍、进度与笔记只保存在这台电脑上。"
+!define MUI_DIRECTORYPAGE_TEXT_TOP "请选择纸间的安装位置。安装只需要几秒钟，不需要管理员权限。"
+!define MUI_FINISHPAGE_TITLE "纸间已经准备好了"
+!define MUI_FINISHPAGE_TEXT "一个人，一本书，一段安静的时间。$\r$\n$\r$\n点击「完成」启动纸间。第一次打开时，会为你放上三本原创示例书。"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\${APP_EXE}"
+!define MUI_FINISHPAGE_RUN_TEXT "现在启动纸间"
+!define MUI_FINISHPAGE_LINK "查看使用手册（安装目录中的 demo 文件夹）"
+!define MUI_FINISHPAGE_LINK_LOCATION "$INSTDIR\demo\zhijian-manual.pdf"
+
+!insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_DIRECTORY
+!insertmacro MUI_PAGE_INSTFILES
+!insertmacro MUI_PAGE_FINISH
+
+!insertmacro MUI_UNPAGE_CONFIRM
+!insertmacro MUI_UNPAGE_INSTFILES
+
+!insertmacro MUI_LANGUAGE "SimpChinese"
+!insertmacro MUI_LANGUAGE "English"
+
+Section "纸间" SecMain
+  SectionIn RO
+  SetOutPath "$INSTDIR"
+  File /r "${SOURCE}\*.*"
+  WriteUninstaller "$INSTDIR\uninstall.exe"
+
+  WriteRegStr HKCU "Software\Zhijian" "InstallDir" "$INSTDIR"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayName" "${APP_NAME}"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayVersion" "${VERSION}"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "Publisher" "${APP_PUBLISHER}"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "DisplayIcon" "$INSTDIR\icon.ico"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "InstallLocation" "$INSTDIR"
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "UninstallString" '"$INSTDIR\uninstall.exe"'
+  WriteRegStr HKCU "${UNINSTALL_KEY}" "QuietUninstallString" '"$INSTDIR\uninstall.exe" /S'
+  WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoModify" 1
+  WriteRegDWORD HKCU "${UNINSTALL_KEY}" "NoRepair" 1
+  WriteRegDWORD HKCU "${UNINSTALL_KEY}" "EstimatedSize" 25000
+
+  CreateShortcut "$SMPROGRAMS\纸间.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\icon.ico" 0
+  CreateShortcut "$SMPROGRAMS\纸间使用手册.lnk" "$INSTDIR\demo\zhijian-manual.pdf"
+  CreateShortcut "$SMPROGRAMS\卸载纸间.lnk" "$INSTDIR\uninstall.exe"
+  CreateShortcut "$DESKTOP\纸间.lnk" "$INSTDIR\${APP_EXE}" "" "$INSTDIR\icon.ico" 0
+SectionEnd
+
+Section "Uninstall"
+  Delete "$DESKTOP\纸间.lnk"
+  Delete "$SMPROGRAMS\纸间.lnk"
+  Delete "$SMPROGRAMS\纸间使用手册.lnk"
+  Delete "$SMPROGRAMS\卸载纸间.lnk"
+  RMDir /r "$SMPROGRAMS\纸间"
+  RMDir /r "$INSTDIR"
+  DeleteRegKey HKCU "${UNINSTALL_KEY}"
+  DeleteRegKey HKCU "Software\Zhijian"
+
+  IfSilent no_data_prompt
+  MessageBox MB_YESNO|MB_ICONQUESTION "是否同时删除你的书架、阅读进度、书签与摘录？$\r$\n$\r$\n选择「否」会保留这些数据，重新安装后仍然可以使用。$\r$\n数据位置：$APPDATA\ZhijianReader" IDNO no_data_prompt
+  RMDir /r "$APPDATA\ZhijianReader"
+no_data_prompt:
+SectionEnd

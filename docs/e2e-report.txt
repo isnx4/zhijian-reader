@@ -1,0 +1,134 @@
+Launching 纸间 with an isolated profile…
+
+• First run · demo books
+  ✓ three original demo books are seeded on first launch
+  ✓ library shows EPUB, TXT and PDF demos
+  ✓ continue-reading hero is shown
+
+• Readable system typography
+  ✓ four sidebar hint lines are removed; the four labels are enlarged to 17px and vertically centred (max offset 0.0px)
+  ✓ no visible library / sidebar text is below 11px (smallest 11px · brand-sub)
+
+• Window moving · library and pure mode
+  ✓ dragging the library title strip moves the window
+
+• Reader · EPUB reflow and typography
+  ✓ EPUB renders only the current chapter (lazy pagination)
+  ✓ page counter starts on the cover (本章 1 / 1 页)
+  ✓ left click anywhere on the book page turns to the next page
+  ✓ right click on the book page turns back to the previous page
+  ✓ ArrowRight turns from the one-page cover into the next chapter
+
+• Pure reading · only the page, freely resizable
+  ✓ P enters pure mode
+  ✓ header and footer are hidden in pure mode
+  ✓ dragging the top strip in pure mode moves the window
+  ✓ page fills the whole window edge-to-edge
+  ✓ shrinking the window shrinks and reflows the page
+  ✓ Esc exits pure mode
+  ✓ reader chrome returns
+  ✓ previous window size is restored after pure mode
+  ✓ pure mode remembers the last page size when re-entered (540×620)
+  ✓ pure mode remembers its last window position when re-entered (800, 260)
+  ✓ normal window size is restored again after the remembered pure session
+
+• Free resize by dragging a page edge
+  ✓ invisible edge grip is present
+  ✓ dragging the right edge resizes the window (width 760)
+  ✓ page follows the resized window exactly
+
+• Table of contents and page-size presets
+  ✓ EPUB TOC lists chapters
+  ✓ TOC click jumps to the chapter
+  ✓ current chapter is marked in the TOC
+  ✓ follow-window switch turns on and expands the page (760 → 1384)
+  ✓ page-size preset resizes the page to 980 px wide
+  ✓ comfortable preset restores a 760 px page
+  ✓ custom page margin is applied in fixed pixels (72px → 96px, measure 568)
+
+• Custom page background · colour, image and automatic ink
+  ✓ page-size panel includes a custom page background section
+  ✓ dark custom page colour switches page text to a light ink automatically (#F0E9DB)
+  ✓ custom background image is stored locally and shown cover-sized under a soft readability veil
+  ✓ background image placement can be cover, contain or tile
+  ✓ following the theme removes the custom page background
+
+• Typography, themes and font size
+  ✓ reader header and footer chrome are larger (title 16px, sub 12px, footer 13px)
+  ✓ reading text itself stays at its own 19px setting, independent of the UI scale
+  ✓ Aa panel labels and hints are larger too (label 13.5px, hint 12.5px, min 12px)
+  ✓ first-line indent toggle changes paragraph indent (38px → 0px)
+  ✓ theme switches to night ink
+  ✓ Ctrl + = adjusts typography
+  ✓ font size increases from 19px to 20px
+
+• Page-turn styles
+  ✓ five page-turn styles are available
+  ✓ 平移 page-turn style animates and turns pages both ways
+  ✓ 上下 mode switches to the continuous scrolling layout
+  ✓ mouse wheel scrolls the chapter content (0 → 420)
+  ✓ ArrowDown scrolls the content up by a few lines (420 → 494)
+  ✓ ArrowUp scrolls the content back down (494 → 420)
+  ✓ vertical scroll keeps fixed top/bottom margins with a soft fade mask (52px / 52px)
+  ✓ 淡入 page-turn style animates and turns pages both ways
+  ✓ 仿真 page-turn style animates and turns pages both ways
+  ✓ no-animation style turns pages instantly both ways
+
+• Highlights, notes and bookmarks
+  ✓ selecting text shows the floating toolbar
+  ✓ highlight is painted in the text
+  ✓ second selection shows the toolbar again
+  ✓ note composer closes after saving
+  ✓ a second highlight is added with the note
+  ✓ bookmark can be added for the current page
+  ✓ excerpts panel lists both saved excerpts
+  ✓ bookmarks panel lists the bookmark
+
+• Search in TXT + excerpt/notes views
+  ✓ TXT opens at its first page
+  ✓ TXT full-text search finds recurring matches (13)
+  ✓ search result jumps into the book
+  ✓ library notes view aggregates excerpts across books
+  ✓ opening an excerpt restores the excerpts panel
+  ✓ target excerpt is highlighted
+
+• Fonts · import, preview and set default
+  ✓ dropping a font file imports it into the local font library
+  ✓ imported font can be set as the default reading font
+
+• Settings
+  ✓ settings view renders preferences, pure guide and local data
+
+• PDF · original layout, search and outline
+  ✓ PDF first page is rendered to a crisp canvas
+  ✓ PDF text search works across the manual (31 hits)
+  ✓ PDF search result jumps to its page
+  ✓ PDF outline is loaded into the table of contents
+
+• Remove a book · confirmation and cleanup
+  ✓ removing a book asks for confirmation
+  ✓ confirmed book is removed from the shelf
+  ✓ stored PDF file is deleted from the local library
+
+• Custom background persists across restart
+  ✓ custom background image is active again before restart
+
+• Persistence across restart
+  ✓ state.json keeps the remaining books
+  ✓ excerpts persist in local state
+  ✓ bookmarks persist in local state
+  ✓ imported fonts persist in local state
+  ✓ reading progress persists in local state
+  ✓ custom page background is saved in local state
+  ✓ remembered pure-mode page size and position are saved in local state
+  ✓ relaunch restores the shelf from disk
+  ✓ continue-reading hero resumes the most recently read book
+  ✓ custom page background is restored after an app restart
+  ✓ remembered pure-page size and position are restored after an app restart (650, 250, 760×700)
+  ✓ notes survive an app restart
+  ✓ imported font survives an app restart
+
+• No renderer errors
+  ✓ no console or page errors during the run
+
+All checks passed: 93. Screenshots: docs/screenshots

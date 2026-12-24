@@ -1,0 +1,50 @@
+Launching 纸间 with an isolated profile…
+
+• Import comic EPUB
+  ✓ comic EPUB is imported into the library
+
+• Comic pages fill the page area; default image is 70% of original pixels
+  ✓ comic opens in the full-page image viewer (no reflow columns)
+  ✓ comic footer shows the page number (第 1 / 168 页)
+  ✓ default comic image size is 70% of its original pixels (672×1009 → 470×706)
+  ✓ 70% image fits inside the default page
+
+• Page size and comic image size are independent
+  ✓ text page-margin controls are hidden for comic pages
+  ✓ page-size preset 980 px changes the page card only; comic image stays 470×706
+  ✓ page-size preset 1160 px changes the page card only; comic image still unchanged
+  ✓ zoom button opens the comic image-size panel (70%)
+  ✓ image at 100% becomes its original pixel size while the page card stays 1160 px
+  ✓ a taller 100% image scrolls inside the page instead of shrinking the page
+  ✓ changing the page back to 760 px leaves the 100% image size untouched
+  ✓ “fit current page” stores an absolute image size that fits the 760 px page (75%)
+  ✓ changing page size after fitting does not re-fit the image
+  ✓ follow-window switch resizes the page card (1384 px) without resizing the image
+
+• Custom page background sits behind the comic page
+  ✓ custom page colour shows around the comic image without changing its size
+  ✓ custom background image also sits behind the comic without resizing it
+  ✓ comic viewport is transparent so the page background remains visible
+
+• Turn pages · mouse, keyboard, TOC and bookmarks
+  ✓ left click on a comic page turns to the next page (第 2 / 168 页)
+  ✓ turning a page keeps the chosen image scale (the next scan may have different pixel dimensions)
+  ✓ right click returns to the previous comic page
+  ✓ End jumps to the last comic page
+  ✓ Home returns to the first comic page
+  ✓ TOC counts comic pages instead of chapters (167 entries / 168 pages)
+  ✓ TOC jump loads the selected comic page (第 4 / 168 页)
+  ✓ comic bookmark is labelled with its page (第 4 / 168 页 | 第 004 頁)
+  ✓ clicking the bookmark returns to the same comic page
+
+• Search is explicitly unavailable for image pages
+  ✓ comic search input is disabled with an image-page hint
+
+• Pure mode fills the window while the comic image keeps its size
+  ✓ pure mode makes the page fill the window; the comic image stays 492×758
+  ✓ resizing the window in pure mode resizes only the page; the comic image size is unchanged
+
+• No renderer errors
+  ✓ no console or page errors during the comic run
+
+All comic checks passed: 31. Custom book: 為美好的世界獻上祝福！卷01.epub

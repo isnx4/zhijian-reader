@@ -1,0 +1,25 @@
+Launching 纸间 with an isolated profile…
+
+• Import the two cover fixtures and check shelf covers
+  ✓ both cover fixtures are imported
+  ✓ both cover images are rendered on the library shelf
+
+• Cover wrapped in inline SVG (like 蛊真人)
+  ✓ SVG-cover book opens on the cover chapter
+  ✓ inline SVG <image> is lifted into a real <img> (600×800)
+  ✓ cover image is visible and large instead of a blank page (459×612)
+  ✓ next page after the SVG cover is chapter 1
+  ✓ TOC still lists 封面 + chapters and maps correctly
+  ✓ TOC entry 封面 returns to the visible cover page
+
+• Cover XHTML marked linear="no" (like 捞尸人)
+  ✓ linear="no" cover is kept as the first readable page
+  ✓ linear="no" cover image is visible (459×612)
+  ✓ after the non-linear cover the first chapter follows
+  ✓ the included cover also appears in the TOC
+  ✓ TOC jump past the cover lands on chapter 1
+
+• No renderer errors
+  ✓ no console or page errors during the cover run
+
+All cover checks passed: 14. Fixtures: tests/fixtures/cover-svg.epub, cover-linear-no.epub
