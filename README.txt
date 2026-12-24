@@ -11,6 +11,10 @@ Between Pages — a quiet Windows reader
 4. 在「字体」页导入 TTF / OTF / WOFF / WOFF2，可设为默认阅读字体。
 5. 封面页兼容：封面图被包在内联 SVG <image> 里，或封面 XHTML 在 spine 中标记为 linear="no" 的 EPUB，
    点开后第一页仍会显示封面（已在《蛊真人》《捞尸人(完整版)》等 z-library / Sigil / EasyPub 书上验证）。
+6. 安装时提示「无法打开要写入的文件 … Microsoft.Web.WebView2.Core.dll」：
+   · 先完全退出正在运行的纸间（任务栏/托盘，或在任务管理器结束 Zhijian.exe），再点「重试」；
+   · 或返回上一步，换一个全新文件夹（如 D:\Apps\Zhijian），不要覆盖正在使用的旧便携目录；
+   · 新版安装程序会先检查目标文件是否可写并给出提示；也可以直接解压便携版 ZIP 使用，无需安装。
 
 【界面字号（1.3.0 起整体放大）】
 · 系统界面的小字全部放大一档：侧栏导航主文字 17px、面板标签约 13.5px，最小可见文字 11px（原为 7–9.5px）；

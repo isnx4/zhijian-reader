@@ -64,8 +64,90 @@ VIAddVersionKey /LANG=2052 "LegalCopyright" "纸间 · Between Pages"
 !insertmacro MUI_LANGUAGE "SimpChinese"
 !insertmacro MUI_LANGUAGE "English"
 
+; Installing over a running copy (for example an older portable folder) can
+; fail with "无法打开要写入的文件". Ask the running instance to close
+; normally first, then wait a little for WebView2 files to be released.
+Function CloseRunningApp
+  DetailPrint "检查并关闭正在运行的纸间…"
+  ExecWait '"$SYSDIR\taskkill.exe" /IM ${APP_EXE}' $R0
+  StrCmp $R0 "0" 0 close_done
+  Sleep 1200
+  ExecWait '"$SYSDIR\taskkill.exe" /IM ${APP_EXE} /F' $R0
+  Sleep 800
+close_done:
+FunctionEnd
+
+Function WaitForWebViewFiles
+  IfFileExists "$INSTDIR\Microsoft.Web.WebView2.Core.dll" 0 wait_done
+  StrCpy $R0 0
+  wait_loop:
+    ClearErrors
+    FileOpen $R1 "$INSTDIR\Microsoft.Web.WebView2.Core.dll" a
+    IfErrors 0 wait_ok
+    IntOp $R0 $R0 + 1
+    IntCmp $R0 24 wait_done 0 0
+    Sleep 250
+    Goto wait_loop
+  wait_ok:
+    FileClose $R1
+  wait_done:
+FunctionEnd
+
+Function un.CloseRunningApp
+  DetailPrint "检查并关闭正在运行的纸间…"
+  ExecWait '"$SYSDIR\taskkill.exe" /IM ${APP_EXE}' $R0
+  StrCmp $R0 "0" 0 un_close_done
+  Sleep 1200
+  ExecWait '"$SYSDIR\taskkill.exe" /IM ${APP_EXE} /F' $R0
+  Sleep 800
+un_close_done:
+FunctionEnd
+
+Function un.WaitForWebViewFiles
+  IfFileExists "$INSTDIR\Microsoft.Web.WebView2.Core.dll" 0 un_wait_done
+  StrCpy $R0 0
+  un_wait_loop:
+    ClearErrors
+    FileOpen $R1 "$INSTDIR\Microsoft.Web.WebView2.Core.dll" a
+    IfErrors 0 un_wait_ok
+    IntOp $R0 $R0 + 1
+    IntCmp $R0 24 un_wait_done 0 0
+    Sleep 250
+    Goto un_wait_loop
+  un_wait_ok:
+    FileClose $R1
+  un_wait_done:
+FunctionEnd
+
+; If a locked/read-only file or folder still prevents writing after the
+; auto-close attempt, explain the likely cause instead of letting NSIS throw a
+; bare "无法打开要写入的文件" dialog with only Abort/Retry/Ignore.
+Function CheckTargetWritable
+  CreateDirectory "$INSTDIR"
+  ClearErrors
+  FileOpen $R1 "$INSTDIR\.zhijian-write-test.tmp" w
+  IfErrors check_fail
+  FileClose $R1
+  Delete "$INSTDIR\.zhijian-write-test.tmp"
+  IfFileExists "$INSTDIR\Microsoft.Web.WebView2.Core.dll" 0 check_ok
+  ClearErrors
+  FileOpen $R1 "$INSTDIR\Microsoft.Web.WebView2.Core.dll" a
+  IfErrors check_fail
+  FileClose $R1
+  Goto check_ok
+  check_fail:
+    IfSilent check_abort
+    MessageBox MB_OKCANCEL|MB_ICONEXCLAMATION "无法写入安装目录中的文件：$\r$\n$INSTDIR\Microsoft.Web.WebView2.Core.dll$\r$\n$\r$\n请先完全退出正在运行的「纸间」（包括旧便携文件夹里的程序），$\r$\n或点击「取消」返回上一步、换一个全新的安装文件夹（例如 D:\Apps\Zhijian），$\r$\n然后再点「重试」。$\r$\n$\r$\n如果仍不行，请重启电脑后重试，或直接解压便携版 ZIP 使用。" IDOK check_ok
+  check_abort:
+    Abort
+  check_ok:
+FunctionEnd
+
 Section "纸间" SecMain
   SectionIn RO
+  Call CloseRunningApp
+  Call WaitForWebViewFiles
+  Call CheckTargetWritable
   SetOutPath "$INSTDIR"
   File /r "${SOURCE}\*.*"
   WriteUninstaller "$INSTDIR\uninstall.exe"
@@ -89,6 +171,8 @@ Section "纸间" SecMain
 SectionEnd
 
 Section "Uninstall"
+  Call un.CloseRunningApp
+  Call un.WaitForWebViewFiles
   Delete "$DESKTOP\纸间.lnk"
   Delete "$SMPROGRAMS\纸间.lnk"
   Delete "$SMPROGRAMS\纸间使用手册.lnk"

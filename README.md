@@ -49,6 +49,9 @@
 | [Zhijian-Reader-1.3.1-win-x64.zip](https://github.com/isnx4/zhijian-reader/releases/download/v1.3.1/Zhijian-Reader-1.3.1-win-x64.zip) | 便携版压缩包，解压后运行 `Zhijian.exe` 即可，无需安装 |
 | 便携版目录 | 解压上面的 ZIP 后，直接运行其中的 `Zhijian.exe`；源码仓库不提交 `release/` 目录 |
 
+> **安装时提示「无法打开要写入的文件 … Microsoft.Web.WebView2.Core.dll」？**
+> 这通常是安装目录里的旧版纸间仍在运行，或该目录中的文件正被占用 / 只读。请先完全退出纸间（任务栏、托盘或任务管理器中的 `Zhijian.exe`），再点「重试」；或返回上一步换一个全新的安装目录（例如 `D:\Apps\Zhijian`），不要直接覆盖正在使用的便携文件夹。2026-12-24 重新上传的 1.3.1 安装程序会先检查目标文件是否可写，并在被占用时给出明确提示；也可以直接使用便携版 ZIP，无需安装。
+
 **运行环境**：Windows 10 / 11 x64，系统需要 Microsoft Edge WebView2 Runtime（Windows 11 通常已自带；Windows 10 可从微软官网安装 Evergreen 运行时）。首次打开时，纸间会自动放上三本原创示例书；之后每次打开都会回到书架。
 
 **首次启动的三本示例书**（均为纸间原创内容）：

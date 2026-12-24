@@ -58,6 +58,7 @@
 - 静默安装到指定目录：退出码 0，应用目录文件齐全（`Zhijian.exe`、`web/`、`demo/`、WebView2 DLL、`uninstall.exe`、`icon.ico`）；
 - 静默运行已安装副本：WebView2 成功启动、首启演示书导入、页面加载；
 - 静默卸载：退出码 0，安装目录被完整删除；
+- **2026-12-24 安装失败反馈后的加固**：用户安装到旧便携目录 `D:\mystream\Zhijian` 时提示「无法打开要写入的文件：…\Microsoft.Web.WebView2.Core.dll」。这属于 NSIS 写入被占用/只读/权限阻止的典型错误，最常见原因是旧版纸间仍在运行或直接覆盖正在使用的便携目录。重新构建的 1.3.1 安装程序增加了：`CloseRunningApp`（先请求正在运行的 `Zhijian.exe` 正常退出，短暂等待后再强制结束）、`WaitForWebViewFiles`（轮询等待 WebView2 DLL 释放，最多约 6 秒）与 `CheckTargetWritable`（写测试文件并检查目标 DLL 是否可写；失败时弹出中文说明，提示先退出纸间或换全新安装目录；静默安装则中止）。重新验证：全新目录静默安装退出码 0、文件齐全（含 `uninstall.exe`）、卸载退出码 0 且目录删除；在自动化环境中对「运行中的便携副本」执行覆盖安装：安装程序退出码 0、目标文件完整（本机该场景未触发 DLL 文件锁；如仍被外部程序锁定，会进入 `CheckTargetWritable` 的提示分支）。安装包已在 GitHub Release v1.3.1 中替换为加固后的版本。
 - 说明：在本自动化会话中，NSIS 进程对 HKCU 注册表与桌面路径的写入被宿主系统拒绝（同一命令在普通 PowerShell 中可成功），因此「桌面/开始菜单快捷方式、控制面板卸载项」未能在该会话内确认；正常用户桌面会话中应可创建。
 - 静默安装时请显式指定 `/D=安装目录`（例如 `Zhijian-Reader-Setup-1.3.1.exe /S /D=D:\Apps\Zhijian`）；常规交互安装无需参数，可直接选择目录。
 
